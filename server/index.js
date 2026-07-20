@@ -27,8 +27,10 @@ const corsOptions = {
   origin: (origin, callback) => {
     const isVercelOrigin =
       typeof origin === "string" && /^https:\/\/.*\.vercel\.app$/.test(origin);
+    const isRenderOrigin =
+      typeof origin === "string" && /^https:\/\/.*\.onrender\.com$/.test(origin);
 
-    if (!origin || allowedOrigins.includes(origin) || isVercelOrigin) {
+    if (!origin || allowedOrigins.includes(origin) || isVercelOrigin || isRenderOrigin) {
       callback(null, true);
     } else {
       callback(new Error("Not allowed by CORS"));
